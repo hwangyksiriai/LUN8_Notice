@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>미러링 주의사항 | LUN8 SNEAKERS 댄스 챌린지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --page-bg:#F2EFE9;
+  --card-bg:#FFFFFF;
+  --sub-bg:#FAF9F7;
+  --ink:#17151F;
+  --accent:#FF3D78;
+  --accent-tint:#FFF0F6;
+  --success:#2E6B2E;
+  --success-bg:#F0F7F0;
+  --success-border:#B8D9B8;
+  --warn-bg:#FFF6F2;
+  --warn-border:rgba(255,61,120,.2);
+  --gray-1:#726F7C;
+  --gray-2:#8B889A;
+  --gray-3:#9A96A3;
+  --gray-4:#A09DB0;
+  --gray-5:#C3C0CC;
+  --line:rgba(0,0,0,.06);
+  --font:"Pretendard","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--page-bg);color:var(--ink);line-height:1.75;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+
+.page{min-height:100vh;display:flex;justify-content:center;padding:32px 16px}
+.card{width:100%;max-width:640px;background:var(--card-bg);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(20,15,10,.08)}
+.divider{margin:32px 32px 0;border-top:1px solid rgba(0,0,0,.07)}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(160deg,#fff0f6 0%,#fff9f0 55%,#fff 100%);padding:44px 32px 36px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,61,120,.35);border-radius:999px;padding:7px 18px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.hero h1{margin-top:22px;font-size:clamp(24px,6vw,28px);font-weight:800;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.hero-desc{margin-top:16px;font-size:14px;line-height:1.75;color:var(--gray-1);max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ---------- ALERT NOTIFICATION ---------- */
+.alert-box{margin:24px 32px 0;background:var(--warn-bg);border:1px solid rgba(255,61,120,.25);border-radius:14px;padding:18px 20px}
+.alert-box b{display:block;font-size:14.5px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.alert-box p{font-size:13.5px;line-height:1.7;color:var(--gray-1)}
+
+/* ---------- SECTION ---------- */
+.section{padding:32px 32px 8px}
+.section:first-of-type{padding-top:36px}
+.section:last-of-type{padding-bottom:36px}
+.section-header{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.section-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px;text-transform:uppercase}
+.section-badge.accept{background:var(--success-bg);color:var(--success);border:1px solid var(--success-border)}
+.section-badge.reject{background:var(--accent-tint);color:var(--accent);border:1px solid rgba(255,61,120,.2)}
+.section h2{font-size:20px;font-weight:800;color:var(--ink)}
+
+/* ---------- COMPARISON BOX ---------- */
+.ex-card{background:var(--sub-bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px}
+.ex-card:last-child{margin-bottom:0}
+.ex-header{font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.ex-header span{font-size:12px;font-weight:600;color:var(--gray-2)}
+
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.media-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.platform-title{font-size:11px;font-weight:800;color:var(--gray-2);text-align:center;text-transform:uppercase;letter-spacing:0.05em;background:rgba(0,0,0,0.03);padding:4px 0;border-radius:4px}
+.platform-title.tiktok{color:#000}
+.platform-title.instagram{color:#E1306C}
+
+.embed-container{position:relative;width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.embed-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+
+.btn-open{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700;color:var(--gray-1);text-decoration:none;background:#fff;border:1px solid var(--line);padding:8px 6px;border-radius:6px;transition:all 0.15s;text-align:center}
+.btn-open:hover{color:var(--ink);border-color:var(--gray-3);background:var(--sub-bg)}
+.btn-open svg{width:11px;height:11px;fill:currentColor}
+
+.footer{padding:20px 32px 28px;text-align:center;font-size:11.5px;letter-spacing:.08em;color:var(--gray-5)}
+
+@media(max-width:480px){
+  .page{padding:16px 8px}
+  .hero{padding:36px 20px 28px}
+  .alert-box{margin:20px 20px 0;padding:14px 16px}
+  .section{padding:24px 20px 6px}
+  .divider{margin:24px 20px 0}
+  .ex-card{padding:12px;border-radius:12px}
+  .compare-grid{gap:6px}
+  .embed-container{border-radius:8px}
+  .btn-open{font-size:9.5px;padding:6px 4px;border-radius:5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">CAMPAIGN GUIDE</div>
+    <h1>미러링 주의사항</h1>
+    <p class="hero-desc">틱톡과 인스타그램 두 플랫폼에 미러링 하여 업로드할 시, 동일한 영상을 양쪽에 그대로 올리시면 안 됩니다. 두 영상의 촬영 조건이 아래 내용을 만족해야 미러링 참여로 인정됩니다.</p>
+  </div>
+
+  <!-- NOTICE CALLOUT -->
+  <div class="alert-box">
+    <b>배경 혹은 카메라 구도가 완전히 달라야 합니다!</b>
+    <p>두 플랫폼에 업로드하시는 영상은 반드시 착장만 같고 배경이나 줌인/아웃 정도, 혹은 카메라 각도 등 시각적인 배경 구성이 다른 상태로 별도 촬영된 영상이어야 합니다.</p>
+  </div>
+
+  <!-- 인정 예시 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge accept">인정 기준</span>
+      <h2>✅ 미러링 인정 예시</h2>
+    </div>
+    
+    <!-- 예시 1 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        💥 미러링 인정 예시 1
+        <span>구도와 배경이 확연히 다름</span>
+      </div>
+      <div class="compare-grid">
+        <!-- 틱톡 -->
+        <div class="media-col">
+          <div class="platform-title tiktok">TikTok</div>
+          <div class="embed-container">
+            <iframe src="https://www.tiktok.com/embed/v2/7585450544035056904" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.tiktok.com/@rhythmyolo/video/7585450544035056904" target="_blank" rel="noopener">
+            틱톡 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+        <!-- 인스타 -->
+        <div class="media-col">
+          <div class="platform-title instagram">Instagram</div>
+          <div class="embed-container">
+            <iframe src="https://www.instagram.com/reels/DSc4W_YgSld/embed/" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.instagram.com/reels/DSc4W_YgSld/" target="_blank" rel="noopener">
+            인스타 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 예시 2 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        💥 미러링 인정 예시 2
+        <span>배경 장소가 다르게 촬영됨</span>
+      </div>
+      <div class="compare-grid">
+        <!-- 틱톡 -->
+        <div class="media-col">
+          <div class="platform-title tiktok">TikTok</div>
+          <div class="embed-container">
+            <iframe src="https://www.tiktok.com/embed/v2/7585368004892855559" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.tiktok.com/@ryunosuke.000523/video/7585368004892855559" target="_blank" rel="noopener">
+            틱톡 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+        <!-- 인스타 -->
+        <div class="media-col">
+          <div class="platform-title instagram">Instagram</div>
+          <div class="embed-container">
+            <iframe src="https://www.instagram.com/reels/DSbP968j5NG/embed/" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.instagram.com/reels/DSbP968j5NG/" target="_blank" rel="noopener">
+            인스타 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 예시 3 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        💥 미러링 인정 예시 3
+        <span>다른 시간대 또는 구도로 촬영됨</span>
+      </div>
+      <div class="compare-grid">
+        <!-- 틱톡 -->
+        <div class="media-col">
+          <div class="platform-title tiktok">TikTok</div>
+          <div class="embed-container">
+            <iframe src="https://www.tiktok.com/embed/v2/7584784383089954055" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.tiktok.com/@ssayah03/video/7584784383089954055" target="_blank" rel="noopener">
+            틱톡 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+        <!-- 인스타 -->
+        <div class="media-col">
+          <div class="platform-title instagram">Instagram</div>
+          <div class="embed-container">
+            <iframe src="https://www.instagram.com/reels/DSXMj9RkoBT/embed/" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.instagram.com/reels/DSXMj9RkoBT/" target="_blank" rel="noopener">
+            인스타 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 미인정 예시 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge reject font-bold">인정 불가</span>
+      <h2>❌ 미러링 미인정 예시</h2>
+    </div>
+
+    <!-- 예시 1 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        ⚠️ 미러링 미인정 예시 1
+        <span>구도와 소품, 위치가 완전히 동일한 영상</span>
+      </div>
+      <div class="compare-grid">
+        <!-- 틱톡 -->
+        <div class="media-col">
+          <div class="platform-title tiktok">TikTok</div>
+          <div class="embed-container">
+            <iframe src="https://www.tiktok.com/embed/v2/7582954812061289749" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.tiktok.com/@yki0308/video/7582954812061289749" target="_blank" rel="noopener">
+            틱톡 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+        <!-- 인스타 -->
+        <div class="media-col">
+          <div class="platform-title instagram">Instagram</div>
+          <div class="embed-container">
+            <iframe src="https://www.instagram.com/reels/DSKfS_AgVuR/embed/" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.instagram.com/reels/DSKfS_AgVuR/" target="_blank" rel="noopener">
+            인스타 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 예시 2 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        ⚠️ 미러링 미인정 예시 2
+        <span>동일 본 투고 (동일 편집본 중복 사용)</span>
+      </div>
+      <div class="compare-grid">
+        <!-- 틱톡 -->
+        <div class="media-col">
+          <div class="platform-title tiktok">TikTok</div>
+          <div class="embed-container">
+            <iframe src="https://www.tiktok.com/embed/v2/7582896895983586568" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.tiktok.com/@micchory__/video/7582896895983586568" target="_blank" rel="noopener">
+            틱톡 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+        <!-- 인스타 -->
+        <div class="media-col">
+          <div class="platform-title instagram">Instagram</div>
+          <div class="embed-container">
+            <iframe src="https://www.instagram.com/reels/DSMK2LOk0P6/embed/" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.instagram.com/reels/DSMK2LOk0P6/" target="_blank" rel="noopener">
+            인스타 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 예시 3 -->
+    <div class="ex-card">
+      <div class="ex-header">
+        ⚠️ 미러링 미인정 예시 3
+        <span>동일 장소, 동일 각도, 동일 구도 업로드</span>
+      </div>
+      <div class="compare-grid">
+        <!-- 틱톡 -->
+        <div class="media-col">
+          <div class="platform-title tiktok">TikTok</div>
+          <div class="embed-container">
+            <iframe src="https://www.tiktok.com/embed/v2/7583683667055234322" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.tiktok.com/@kazumi___/video/7583683667055234322" target="_blank" rel="noopener">
+            틱톡 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+        <!-- 인스타 -->
+        <div class="media-col">
+          <div class="platform-title instagram">Instagram</div>
+          <div class="embed-container">
+            <iframe src="https://www.instagram.com/reels/DSPiGHTk9gU/embed/" allowfullscreen></iframe>
+          </div>
+          <a class="btn-open" href="https://www.instagram.com/reels/DSPiGHTk9gU/" target="_blank" rel="noopener">
+            인스타 원본 보기
+            <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">SIRIAI · INFLUENCER MARKETING AGENCY</div>
+
+</div>
+</div>
+</body>
+</html>
